@@ -19,10 +19,10 @@ Ejemplo:
 
 | Bloque | Hechos | Total | % |
 |---|---|---|---|
-| **Ruta a marzo** (temas P0–P7) | 3 | 41 | 7 % |
+| **Ruta a marzo** (temas P0–P7) | 4 | 41 | 10 % |
 | **Ruta a marzo** (escenarios de fallo) | 0 | 7 | 0 % |
 | **Ruta a marzo** (entregables del repo) | 0 | 13 | 0 % |
-| **Ruta a marzo (total)** | **3** | **61** | **5 %** |
+| **Ruta a marzo (total)** | **4** | **61** | **7 %** |
 | Después de marzo | 0 | 25 | 0 % |
 
 **Semana actual:** 1 (15 a 21 de diciembre de 2026)
@@ -65,12 +65,13 @@ No se recortan: Docker, CI, Kubernetes a mano, diagnóstico de fallos ni postmor
 - [x] Repo `stockline` en GitHub (público), README inicial, `.gitignore`, `.gitattributes`, convención de commits y de ramas (inicio 2026-11-16 · fin 2026-12-15)
   - Gaps: qué mensaje deja el squash en main (título y cuerpo de la PR, no los commits); qué error concreto evita `eol=lf` en un .sh (`bad interpreter` por el `\r`)
 - [x] Herramientas: Docker (y Compose), kind, kubectl, git, `gh` (inicio 2026-12-15 · fin 2026-12-15)
-  - Gaps: distinguir "could not be found in this WSL 2 distro" (cliente de Windows, integración inactiva) de "permission denied" (grupo docker); version skew de kubectl (±1 minor respecto al kube-apiserver)
+  - Gaps: distinguir "could not be found in this WSL 2 distro" (cliente de Windows, integración inactiva) de "permission denied" (grupo docker); version skew de kubectl (±1 minor respecto al kube-apiserver, resuelto el 2026-12-16)
 - [x] `docs/PROGRESO.md`, carpeta `docs/adr` para decisiones y carpeta `docs/postmortems` (inicio 2026-11-16 · fin 2026-12-15)
   - Gaps: ninguno
 
 ## P1. App y contenedor
-- [~] App Django con los endpoints y las reglas de producción (config por entorno, health live y ready, logs JSON, migraciones aparte) (inicio 2026-12-15)
+- [x] App Django con los endpoints y las reglas de producción (config por entorno, health live y ready, logs JSON, migraciones aparte) (inicio 2026-12-15 · fin 2026-12-16)
+  - Gaps: para qué firma SECRET_KEY y por qué fail fast; ejemplo concreto de "pasa en local, falla en CI" (migración sin git add, dependencia fuera de uv.lock)
 - [ ] Dockerfile multi-stage, usuario sin privilegios, base fijada, `.dockerignore`, forma exec y SIGTERM
 - [ ] Docker Compose con la app y PostgreSQL, con healthcheck; levantar todo con un comando
 - [ ] Redes de contenedores: DNS interno, puertos, comunicación entre servicios; diagnosticar un fallo de conectividad
