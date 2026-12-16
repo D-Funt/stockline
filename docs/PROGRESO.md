@@ -4,18 +4,29 @@
 
 Leyenda: `[ ]` pendiente · `[~]` a medias · `[x]` terminado
 
+**Registro de cada casilla:**
+- Al empezarla pasa a `[~]` y se anota `inicio AAAA-MM-DD`. Al terminarla pasa a `[x]` y se añade `fin AAAA-MM-DD`.
+- Antes de marcarla como terminada, Claude hace un **mini examen** de 3 a 5 preguntas sin mirar apuntes. Debajo de la casilla queda una línea `Gaps:` con lo que no supe responder bien, o `Gaps: ninguno`. Si el examen está pendiente, se indica.
+- Un gap no reabre la casilla: se repasa antes de cerrar el tema y se vuelve a preguntar en el siguiente mini examen.
+
+Ejemplo:
+```
+- [x] Clúster kind, namespaces, contextos (inicio 2027-01-05 · fin 2027-01-07)
+  - Gaps: diferencia entre contexto y cluster en el kubeconfig
+```
+
 ## Resumen
 
 | Bloque | Hechos | Total | % |
 |---|---|---|---|
-| **Ruta a marzo** (temas P0–P7) | 0 | 41 | 0 % |
+| **Ruta a marzo** (temas P0–P7) | 3 | 41 | 7 % |
 | **Ruta a marzo** (escenarios de fallo) | 0 | 7 | 0 % |
 | **Ruta a marzo** (entregables del repo) | 0 | 13 | 0 % |
-| **Ruta a marzo (total)** | **0** | **61** | **0 %** |
+| **Ruta a marzo (total)** | **3** | **61** | **5 %** |
 | Después de marzo | 0 | 25 | 0 % |
 
 **Semana actual:** 1 (15 a 21 de diciembre de 2026)
-**Tema actual:** P0. Preparación
+**Tema actual:** P1. App y contenedor (P0 terminado el 15 de diciembre)
 **Próximo punto de control:** 25 de enero de 2027
 
 ---
@@ -51,12 +62,15 @@ No se recortan: Docker, CI, Kubernetes a mano, diagnóstico de fallos ni postmor
 **Arriesgado:** las semanas 1 y 2 tienen mucha carga y caen en Navidad. Si P1 no está cerrada el 28 de diciembre, revisar el calendario antes de empezar P2.
 
 ## P0. Preparación
-- [ ] Repo `stockline` en GitHub (público), README inicial, `.gitignore`, `.gitattributes`, convención de commits y de ramas
-- [ ] Herramientas: Docker (y Compose), kind, kubectl, git, `gh`
-- [ ] `docs/PROGRESO.md`, carpeta `docs/adr` para decisiones y carpeta `docs/postmortems`
+- [x] Repo `stockline` en GitHub (público), README inicial, `.gitignore`, `.gitattributes`, convención de commits y de ramas (inicio 2026-11-16 · fin 2026-12-15)
+  - Gaps: qué mensaje deja el squash en main (título y cuerpo de la PR, no los commits); qué error concreto evita `eol=lf` en un .sh (`bad interpreter` por el `\r`)
+- [x] Herramientas: Docker (y Compose), kind, kubectl, git, `gh` (inicio 2026-12-15 · fin 2026-12-15)
+  - Gaps: distinguir "could not be found in this WSL 2 distro" (cliente de Windows, integración inactiva) de "permission denied" (grupo docker); version skew de kubectl (±1 minor respecto al kube-apiserver)
+- [x] `docs/PROGRESO.md`, carpeta `docs/adr` para decisiones y carpeta `docs/postmortems` (inicio 2026-11-16 · fin 2026-12-15)
+  - Gaps: ninguno
 
 ## P1. App y contenedor
-- [ ] App Django con los endpoints y las reglas de producción (config por entorno, health live y ready, logs JSON, migraciones aparte)
+- [~] App Django con los endpoints y las reglas de producción (config por entorno, health live y ready, logs JSON, migraciones aparte) (inicio 2026-12-15)
 - [ ] Dockerfile multi-stage, usuario sin privilegios, base fijada, `.dockerignore`, forma exec y SIGTERM
 - [ ] Docker Compose con la app y PostgreSQL, con healthcheck; levantar todo con un comando
 - [ ] Redes de contenedores: DNS interno, puertos, comunicación entre servicios; diagnosticar un fallo de conectividad

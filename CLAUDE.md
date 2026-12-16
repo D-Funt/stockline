@@ -106,6 +106,8 @@ Si una tarea está entre la app y la infraestructura (por ejemplo, el formato de
   5. Está subido a git con commits pequeños.
   6. El README está al día y, si hubo una decisión con alternativas, tiene su ADR.
 - **Actualizar PROGRESO.md:** marca las casillas (`[x]` hecho, `[~]` a medias) solo cuando yo confirme. Recalcula los porcentajes, el tema actual y la semana.
+  - Anota la fecha de inicio al pasar una casilla a `[~]` y la de fin al pasarla a `[x]`.
+  - Antes de marcar `[x]`, hazme un mini examen de 3 a 5 preguntas y apunta debajo los gaps que detectes (formato en la leyenda de PROGRESO.md).
 - **Puntos de control:** las fechas están en el calendario de PROGRESO.md. Si en uno voy retrasado:
   - Propón qué recortar, de lo menos valioso a lo más, siguiendo el orden de recorte del calendario.
   - No me dejes seguir con el plan original por inercia.
